@@ -20,7 +20,7 @@ def get_build():
 @app.route('/entry', methods=['GET'])
 def get_entry():
     try:
-        # "db" is the service name we will use in Docker Compose
+
         conn = psycopg2.connect(host="db", database="ictdb", user="postgres", password="password")
         cur = conn.cursor(cursor_factory=RealDictCursor)
         cur.execute("SELECT * FROM students ORDER BY time DESC LIMIT 1;")
